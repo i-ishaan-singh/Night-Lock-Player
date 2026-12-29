@@ -26,9 +26,11 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.os.SystemClock;
+import android.text.format.DateFormat;
 import android.util.Log;
 import android.view.KeyEvent;
 
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -112,6 +114,8 @@ public class PlayerService extends Service {
 
     private final Runnable volumeCheck = this::enforceVolume;
 
+    private final Runnable timeLimit = this::checkTimeLimit;
+
     private final Runnable focusRetry = new Runnable() {
         @Override
         public void run() {
@@ -193,6 +197,7 @@ public class PlayerService extends Service {
             return START_NOT_STICKY;
         }
 
+        if (checkTimeLimit()) return START_NOT_STICKY;
         tracks = store.tracks();
         if (!running) startedAt = SystemClock.elapsedRealtime();
         running = true;
@@ -208,6 +213,20 @@ public class PlayerService extends Service {
         if (!hasFocus) retryFocusLater();
         openTrack();
         return START_STICKY;
+    }
+
+    /** Stops playback once the free time is over. Returns true if it did. */
+    private boolean checkTimeLimit() {
+        handler.removeCallbacks(timeLimit);
+        long stopAt = store.stopAt();
+        if (stopAt == 0) return false;
+        long left = stopAt - System.currentTimeMillis();
+        if (left <= 0) {
+            stopPlayback(getString(R.string.time_up));
+            return true;
+        }
+        handler.postDelayed(timeLimit, left);
+        return false;
     }
 
     private void openTrack() {
@@ -284,6 +303,8 @@ public class PlayerService extends Service {
         }
         String next = waitingForEarphones ? "Waiting for earphones to reconnect"
                 : !hasFocus ? "Paused by a call or another app"
+                : store.stopAt() > 0 ? getString(R.string.playing_until, DateFormat.getTimeFormat(this)
+                        .format(new Date(store.stopAt())))
                 : tracks.size() == 1 ? "Playing all night"
                 : "Playing track " + trackNumber + " of " + tracks.size();
         if (!next.equals(status)) {

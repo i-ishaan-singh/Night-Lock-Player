@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Night Lock Player</string>
     <string name="start">Start</string>
     <string name="hold_to_stop">Hold to stop</string>
     <string name="stop">Stop</string>
@@ -28,6 +27,8 @@
     <string name="playing_now">Playing all night</string>
     <string name="playing_min">Playing for %1$d min</string>
     <string name="playing_hours">Playing for %1$d h %2$d min</string>
+    <string name="playing_until">Playing until %1$s</string>
+    <string name="time_up">Your 45 minutes are over</string>
     <string name="track_of">Track %1$d of %2$d</string>
     <string name="unavailable">Unavailable file</string>
     <plurals name="tracks">

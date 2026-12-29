@@ -82,6 +82,15 @@ final class Store {
         prefs.edit().putInt("volume", v).apply();
     }
 
+    /** Clock time in milliseconds when playback must end, or 0 to play all night. */
+    long stopAt() {
+        return prefs.getLong("stopAt", 0);
+    }
+
+    void setStopAt(long time) {
+        prefs.edit().putLong("stopAt", time).apply();
+    }
+
     /** True from Start until Stop, so playback can recover if Android kills the app. */
     boolean shouldPlay() {
         return prefs.getBoolean("shouldPlay", false);

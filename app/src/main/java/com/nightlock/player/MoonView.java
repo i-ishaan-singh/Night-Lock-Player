@@ -46,8 +46,6 @@ public class MoonView extends View {
         cream = c.getColor(R.color.text);
         shade = c.getColor(R.color.card);
         label.setTextAlign(Paint.Align.CENTER);
-        label.setTextSize(TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_SP, 18, getResources().getDisplayMetrics()));
         setClickable(true);
         setFocusable(true);
         setContentDescription(c.getString(R.string.start));
@@ -117,8 +115,12 @@ public class MoonView extends View {
         }
 
         label.setColor(phase > 0.6f ? 0xFF1A120A : cream);
-        canvas.drawText(getContext().getString(running ? R.string.hold_to_stop : R.string.start),
-                cx, cy - (label.ascent() + label.descent()) / 2, label);
+        String text = getContext().getString(running ? R.string.hold_to_stop : R.string.start);
+        label.setTextSize(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_SP, 18, getResources().getDisplayMetrics()));
+        // Shrinks to fit when a banner or a small phone leaves little room for the moon.
+        label.setTextSize(label.getTextSize() * Math.min(1, 1.6f * r / label.measureText(text)));
+        canvas.drawText(text, cx, cy - (label.ascent() + label.descent()) / 2, label);
     }
 
     @Override

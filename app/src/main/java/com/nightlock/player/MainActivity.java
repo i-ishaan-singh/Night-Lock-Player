@@ -18,6 +18,7 @@ import android.os.PowerManager;
 import android.os.SystemClock;
 import android.provider.OpenableColumns;
 import android.provider.Settings;
+import android.text.format.DateFormat;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -28,6 +29,7 @@ import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 
 public class MainActivity extends Activity {
@@ -36,6 +38,7 @@ public class MainActivity extends Activity {
     private static final long HINT_MS = 3000;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private Edition edition;
     private Store store;
     private AudioManager audio;
     private MoonView moon;
@@ -58,7 +61,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        setContentView(R.layout.main);
+        edition = new Edition(this);
+        setContentView(edition.frame(getLayoutInflater().inflate(R.layout.main, null)));
         // The layout's root has no id: it is a different kind of view in each orientation, and
         // Android would crash restoring the state of one into the other.
         ((ViewGroup) findViewById(android.R.id.content)).getChildAt(0)
@@ -119,11 +123,15 @@ public class MainActivity extends Activity {
         return insets;
     }
 
-    private void check(boolean left) {
-        // Without playback nothing has applied the locked volume yet, so the chime could be loud.
+    /** Without playback nothing has applied the locked volume yet, so other sounds could be loud. */
+    void useLockedVolume() {
         if (!PlayerService.running) {
             audio.setStreamVolume(AudioManager.STREAM_MUSIC, store.volume(), 0);
         }
+    }
+
+    private void check(boolean left) {
+        useLockedVolume();
         checkedLeft = left;
         check.play(left);
         showState();
@@ -138,6 +146,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         if (sounds != null) sounds.dismiss();
+        edition.onDestroy();
         super.onDestroy();
     }
 
@@ -148,10 +157,12 @@ public class MainActivity extends Activity {
                 .isIgnoringBatteryOptimizations(getPackageName());
         findViewById(R.id.battery).setVisibility(allowed ? View.GONE : View.VISIBLE);
         handler.post(refresh);
+        edition.onResume();
     }
 
     @Override
     protected void onPause() {
+        edition.onPause();
         check.stop();
         handler.removeCallbacks(refresh);
         super.onPause();
@@ -162,11 +173,17 @@ public class MainActivity extends Activity {
         if (PlayerService.running) {
             send(PlayerService.ACTION_STOP);
         } else {
-            startForegroundService(new Intent(this, PlayerService.class)
-                    .setAction(PlayerService.ACTION_START));
-            if (Build.VERSION.SDK_INT >= 33) {
-                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
-            }
+            edition.requestStart();
+        }
+    }
+
+    /** stopAt: clock time in milliseconds to stop at, or 0 to play all night. */
+    void startPlayback(long stopAt) {
+        store.setStopAt(stopAt);
+        startForegroundService(new Intent(this, PlayerService.class)
+                .setAction(PlayerService.ACTION_START));
+        if (Build.VERSION.SDK_INT >= 33) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
         }
     }
 
@@ -186,6 +203,9 @@ public class MainActivity extends Activity {
         String status;
         if (checking) {
             status = getString(checkedLeft ? R.string.left_only : R.string.right_only);
+        } else if (playing && store.stopAt() > 0) {
+            status = getString(R.string.playing_until,
+                    DateFormat.getTimeFormat(this).format(new Date(store.stopAt())));
         } else if (playing) {
             int min = (int) ((SystemClock.elapsedRealtime() - PlayerService.startedAt) / 60_000);
             status = min < 1 ? getString(R.string.playing_now)

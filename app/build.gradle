@@ -1,17 +1,51 @@
 plugins { id "com.android.application" }
 
+// Google's public test app ID. The real IDs go in gradle.properties, see README.md.
+def testAdMobApp = "ca-app-pub-3940256099942544~3347511713"
+def adMobApp = findProperty("admobAppId") ?: testAdMobApp
+def adMobBanner = findProperty("admobBannerId") ?: ""
+def adMobRewarded = findProperty("admobRewardedId") ?: ""
+
 android {
     namespace "com.nightlock.player"
     compileSdk 36
     defaultConfig {
         applicationId "com.nightlock.player"
         minSdk 26
-        targetSdk 35
-        versionCode 5
-        versionName "1.4"
+        targetSdk 36
+        versionCode 6
+        versionName "1.5"
+    }
+    buildFeatures { buildConfig true }
+    flavorDimensions = ["edition"]
+    productFlavors {
+        // Ads, with an in-app purchase that removes them.
+        free {
+            dimension "edition"
+            applicationIdSuffix ".free"
+            manifestPlaceholders = [admobAppId: adMobApp]
+            buildConfigField "String", "BANNER_ID", "\"$adMobBanner\""
+            buildConfigField "String", "REWARDED_ID", "\"$adMobRewarded\""
+        }
+        // No ads, no ad or billing code, no internet permission.
+        full { dimension "edition" }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    freeImplementation "com.google.android.gms:play-services-ads:25.6.0"
+    freeImplementation "com.google.android.ump:user-messaging-platform:4.0.0"
+    freeImplementation "com.android.billingclient:billing:9.2.1"
+}
+
+gradle.taskGraph.whenReady { graph ->
+    def shipping = graph.allTasks.any { it.name in ["assembleFreeRelease", "bundleFreeRelease"] }
+    if (shipping && (adMobApp == testAdMobApp || !adMobBanner || !adMobRewarded)) {
+        throw new GradleException("Set admobAppId, admobBannerId and admobRewardedId in "
+                + "gradle.properties before a free release build. Test ads earn nothing.")
     }
 }

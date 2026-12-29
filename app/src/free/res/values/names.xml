@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Night Lock Player</string>
+    <string name="upgrade">Go ad-free</string>
+    <string name="upgrade_price">Go ad-free for %1$s</string>
+    <string name="offer_title">Play all night?</string>
+    <string name="offer_text">Watch one short ad now and your sound plays until morning. No more ads to start it for 12 hours.</string>
+    <string name="offer_watch">Watch an ad, play all night</string>
+    <string name="offer_loading">Loading ad…</string>
+    <string name="offer_short">Play 45 minutes without it</string>
+    <string name="upgrade_title">Go ad-free</string>
+    <string name="upgrade_text">No banner, no ads before playing, all night every night. Pay once and keep it.</string>
+    <string name="ad_privacy">Ad privacy choices</string>
+    <string name="no_ad">No ad available. Enjoy the whole night.</string>
+    <string name="shop_unavailable">Google Play can\'t offer the ad-free version right now. Try again later.</string>
+    <string name="purchase_pending">Payment pending. Ads go away once it completes.</string>
+</resources>

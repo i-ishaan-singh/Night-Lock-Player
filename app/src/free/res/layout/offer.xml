@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/card">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView android:id="@+id/offer_title" style="@style/Status" android:accessibilityHeading="true" />
+        <TextView android:id="@+id/offer_text" style="@style/Label" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" android:textSize="15sp" />
+        <TextView android:id="@+id/offer_watch" style="@style/Pill" android:background="@drawable/button" android:text="@string/offer_watch" android:textColor="@color/bg" />
+        <TextView android:id="@+id/offer_short" style="@style/Pill" android:text="@string/offer_short" />
+        <TextView android:id="@+id/offer_upgrade" style="@style/Pill" android:textColor="@color/amber" />
+        <TextView android:id="@+id/offer_privacy" style="@style/Pill" android:background="?android:attr/selectableItemBackground" android:text="@string/ad_privacy" android:textColor="@color/text_dim" android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>
