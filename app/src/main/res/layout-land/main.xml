@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false">
+
+    <!-- The moon between its two speakers. -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="24dp"
+        android:layout_weight="1.1"
+        android:gravity="center_vertical">
+
+            <com.nightlock.player.SpeakerView
+                android:id="@+id/speaker_left"
+                android:layout_width="64dp"
+                android:layout_height="104dp"
+                android:contentDescription="@string/check_left"
+                android:text="L" />
+
+            <com.nightlock.player.MoonView
+                android:id="@+id/moon"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <com.nightlock.player.SpeakerView
+                android:id="@+id/speaker_right"
+                android:layout_width="64dp"
+                android:layout_height="104dp"
+                android:contentDescription="@string/check_right"
+                android:text="R" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="28dp"
+        android:layout_marginEnd="20dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end">
+
+            <include layout="@layout/part_audio" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1"
+            android:baselineAligned="false">
+
+            <ScrollView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:fillViewport="true"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical">
+
+                    <TextView android:id="@+id/status" style="@style/Status" />
+                    <TextView android:id="@+id/detail" style="@style/Label" android:layout_marginTop="2dp" />
+                    <include layout="@layout/part_battery" />
+                    <include layout="@layout/part_counts" />
+                </LinearLayout>
+            </ScrollView>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="20dp"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <ImageButton android:id="@+id/louder" style="@style/Step" android:contentDescription="@string/louder" android:src="@drawable/ic_plus" />
+                <com.nightlock.player.VerticalSeekBar
+                    android:id="@+id/volume"
+                    android:layout_width="48dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/locked_volume" />
+                <ImageButton android:id="@+id/quieter" style="@style/Step" android:contentDescription="@string/quieter" android:src="@drawable/ic_minus" />
+                <TextView android:id="@+id/volume_text" style="@style/Label" android:textColor="@color/amber" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

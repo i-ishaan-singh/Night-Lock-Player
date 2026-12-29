@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">Night Lock Player</string>
+    <string name="start">Start</string>
+    <string name="hold_to_stop">Hold to stop</string>
+    <string name="stop">Stop</string>
+    <string name="choose">Choose audio files</string>
+    <string name="sounds">Sounds</string>
+    <string name="my_audio">My audio</string>
+    <string name="own_files">Your own files</string>
+    <string name="choose_note">Any audio saved on this phone</string>
+    <string name="sound_footer">For relaxation only, not medical treatment. Binaural beats need both earbuds.</string>
+    <string name="locked_volume">Locked volume</string>
+    <string name="volume_value">%1$d of %2$d</string>
+    <string name="quieter">Quieter</string>
+    <string name="louder">Louder</string>
+    <string name="taps_blocked">Taps blocked</string>
+    <string name="volume_undone">Volume changes undone</string>
+    <string name="battery_title">Allow all-night playback</string>
+    <string name="battery_text">Stops Android from closing the app while you sleep</string>
+    <string name="earphones_on">%1$s connected</string>
+    <string name="earphones_off">No earphones connected</string>
+    <string name="check_left">Check left earbud</string>
+    <string name="check_right">Check right earbud</string>
+    <string name="left_only">Left ear only</string>
+    <string name="right_only">Right ear only</string>
+    <string name="mono_hint">Hear it in both? Turn off Mono audio in Accessibility settings</string>
+    <string name="ready">Ready for the night</string>
+    <string name="playing_now">Playing all night</string>
+    <string name="playing_min">Playing for %1$d min</string>
+    <string name="playing_hours">Playing for %1$d h %2$d min</string>
+    <string name="track_of">Track %1$d of %2$d</string>
+    <string name="unavailable">Unavailable file</string>
+    <plurals name="tracks">
+        <item quantity="one">%d track</item>
+        <item quantity="other">%d tracks</item>
+    </plurals>
+</resources>
